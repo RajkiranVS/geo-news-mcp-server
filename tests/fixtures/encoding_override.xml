@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="us-ascii"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[Invented world feed]]></title>
+        <description><![CDATA[Invented sample data for tests. Not real news.]]></description>
+        <link>https://example.com/world</link>
+        <generator>make_fixtures.py</generator>
+        <language><![CDATA[en-gb]]></language>
+        <item>
+            <title><![CDATA[Sample: Nvidia sponsors a school robotics fair]]></title>
+            <description><![CDATA[Pupils build small robots.]]></description>
+            <link>https://example.com/world/0?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/0#0</guid>
+            <pubDate>Tue, 10 Nov 2026 03:58:13 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/0.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 2: bakery extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 2 about a bakery.]]></description>
+            <link>https://example.com/world/1?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/1#0</guid>
+            <pubDate>Tue, 10 Nov 2026 02:22:18 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/1.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 3: footbridge welcomes new volunteers]]></title>
+            <description><![CDATA[Invented summary 3 about a footbridge.]]></description>
+            <link>https://example.com/world/2?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/2#0</guid>
+            <pubDate>Tue, 10 Nov 2026 00:46:23 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/2.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 4: museum wins a design prize]]></title>
+            <description><![CDATA[Invented summary 4 about a museum.]]></description>
+            <link>https://example.com/world/3?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/3#0</guid>
+            <pubDate>Mon, 09 Nov 2026 23:10:28 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/3.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 5: tram line reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 5 about a tram line.]]></description>
+            <link>https://example.com/world/4?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/4#0</guid>
+            <pubDate>Mon, 09 Nov 2026 21:34:33 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/4.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 6: orchard marks its anniversary]]></title>
+            <description><![CDATA[Invented summary 6 about a orchard.]]></description>
+            <link>https://example.com/world/5?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/5#0</guid>
+            <pubDate>Mon, 09 Nov 2026 19:58:38 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/5.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 7: lighthouse extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 7 about a lighthouse.]]></description>
+            <link>https://example.com/world/6?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/6#0</guid>
+            <pubDate>Mon, 09 Nov 2026 18:22:44 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/6.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample: robotics fair returns]]></title>
+            <description><![CDATA[NVIDIA lends equipment to the pupils.]]></description>
+            <link>https://example.com/world/7?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/7#0</guid>
+            <pubDate>Mon, 09 Nov 2026 16:46:49 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 9: botanic garden wins a design prize]]></title>
+            <description><![CDATA[Invented summary 9 about a botanic garden.]]></description>
+            <link>https://example.com/world/8?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/8#0</guid>
+            <pubDate>Mon, 09 Nov 2026 15:10:54 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/8.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 10: ferry reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 10 about a ferry.]]></description>
+            <link>https://example.com/world/9?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/9#0</guid>
+            <pubDate>Mon, 09 Nov 2026 13:34:59 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/9.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 11: observatory marks its anniversary]]></title>
+            <description><![CDATA[Invented summary 11 about a observatory.]]></description>
+            <link>https://example.com/world/10?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/10#0</guid>
+            <pubDate>Mon, 09 Nov 2026 11:59:04 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/10.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 12: library extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 12 about a library.]]></description>
+            <link>https://example.com/world/11?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/11#0</guid>
+            <pubDate>Mon, 09 Nov 2026 10:23:10 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/11.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample: café adds an nvidia-themed quiz night]]></title>
+            <description><![CDATA[Teams answer ten questions.]]></description>
+            <link>https://example.com/world/12?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/12#0</guid>
+            <pubDate>Mon, 09 Nov 2026 08:47:15 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/12.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 14: bakery wins a design prize]]></title>
+            <description><![CDATA[Invented summary 14 about a bakery.]]></description>
+            <link>https://example.com/world/13?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/13#0</guid>
+            <pubDate>Mon, 09 Nov 2026 07:11:20 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/13.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 15: footbridge reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 15 about a footbridge.]]></description>
+            <link>https://example.com/world/14?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/14#0</guid>
+            <pubDate>Mon, 09 Nov 2026 05:35:25 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/14.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 16: museum marks its anniversary]]></title>
+            <description><![CDATA[Invented summary 16 about a museum.]]></description>
+            <link>https://example.com/world/15?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/15#0</guid>
+            <pubDate>Mon, 09 Nov 2026 03:59:30 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/15.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 17: tram line extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 17 about a tram line.]]></description>
+            <link>https://example.com/world/16?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/16#0</guid>
+            <pubDate>Mon, 09 Nov 2026 02:23:36 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/16.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 18: orchard welcomes new volunteers]]></title>
+            <description><![CDATA[Invented summary 18 about a orchard.]]></description>
+            <link>https://example.com/world/17?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/17#0</guid>
+            <pubDate>Mon, 09 Nov 2026 00:47:41 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/17.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 19: lighthouse wins a design prize]]></title>
+            <description><![CDATA[Invented summary 19 about a lighthouse.]]></description>
+            <link>https://example.com/world/18?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/18#0</guid>
+            <pubDate>Sun, 08 Nov 2026 23:11:46 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/18.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 20: choir reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 20 about a choir.]]></description>
+            <link>https://example.com/world/19?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/19#0</guid>
+            <pubDate>Sun, 08 Nov 2026 21:35:51 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/19.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample: museum shows old graphics cards]]></title>
+            <description><![CDATA[One early Nvidia card is on display.]]></description>
+            <link>https://example.com/world/20?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/20#0</guid>
+            <pubDate>Sun, 08 Nov 2026 19:59:56 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/20.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 22: ferry extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 22 about a ferry.]]></description>
+            <link>https://example.com/world/21?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/21#0</guid>
+            <pubDate>Sun, 08 Nov 2026 18:24:01 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/21.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 23: observatory welcomes new volunteers]]></title>
+            <description><![CDATA[Invented summary 23 about a observatory.]]></description>
+            <link>https://example.com/world/22?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/22#0</guid>
+            <pubDate>Sun, 08 Nov 2026 16:48:07 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/22.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 24: library wins a design prize]]></title>
+            <description><![CDATA[Invented summary 24 about a library.]]></description>
+            <link>https://example.com/world/23?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/23#0</guid>
+            <pubDate>Sun, 08 Nov 2026 15:12:12 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/23.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 25: chess club reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 25 about a chess club.]]></description>
+            <link>https://example.com/world/24?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/24#0</guid>
+            <pubDate>Sun, 08 Nov 2026 13:36:17 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/24.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 26: bakery marks its anniversary]]></title>
+            <description><![CDATA[Invented summary 26 about a bakery.]]></description>
+            <link>https://example.com/world/25?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/25#0</guid>
+            <pubDate>Sun, 08 Nov 2026 12:00:22 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/25.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 27: footbridge extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 27 about a footbridge.]]></description>
+            <link>https://example.com/world/26?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/26#0</guid>
+            <pubDate>Sun, 08 Nov 2026 10:24:27 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/26.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 28: museum welcomes new volunteers]]></title>
+            <description><![CDATA[Invented summary 28 about a museum.]]></description>
+            <link>https://example.com/world/27?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/27#0</guid>
+            <pubDate>Sun, 08 Nov 2026 08:48:33 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/27.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 29: tram line wins a design prize]]></title>
+            <description><![CDATA[Invented summary 29 about a tram line.]]></description>
+            <link>https://example.com/world/28?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/28#0</guid>
+            <pubDate>Sun, 08 Nov 2026 07:12:38 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/28.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 30: orchard reopens after repairs]]></title>
+            <description><![CDATA[Invented summary 30 about a orchard.]]></description>
+            <link>https://example.com/world/29?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/29#0</guid>
+            <pubDate>Sun, 08 Nov 2026 05:36:43 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/29.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 31: lighthouse marks its anniversary]]></title>
+            <description><![CDATA[Invented summary 31 about a lighthouse.]]></description>
+            <link>https://example.com/world/30?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/30#0</guid>
+            <pubDate>Sun, 08 Nov 2026 04:00:48 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/30.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 32: choir extends its opening hours]]></title>
+            <description><![CDATA[Invented summary 32 about a choir.]]></description>
+            <link>https://example.com/world/31?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/31#0</guid>
+            <pubDate>Sun, 08 Nov 2026 02:24:53 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/31.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Sample 33: botanic garden welcomes new volunteers]]></title>
+            <description><![CDATA[Invented summary 33 about a botanic garden.]]></description>
+            <link>https://example.com/world/32?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://example.com/world/32#0</guid>
+            <pubDate>Sun, 08 Nov 2026 00:48:59 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://example.com/world/32.jpg"/>
+        </item>
+    </channel>
+</rss>
