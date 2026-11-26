@@ -1,0 +1,183 @@
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+	<channel>
+		<title>Invented all-news feed &#8211; sample data</title>
+		<link>https://example.com/all</link>
+		<description>Invented sample data for tests. Not real news.</description>
+		<language>en</language>
+			<item>
+				<link>https://example.com/all/0?traffic_source=rss</link>
+				<title>Sample town’s council approves a new footbridge</title>
+				<description><![CDATA[The council&#039;s vote ends the ferry&#039;s long run as the only crossing.]]></description>
+				<pubDate>Thu, 26 Nov 2026 05:09:55 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/1?traffic_source=rss</link>
+				<title>Sample 2: bakery extends its opening hours</title>
+				<description><![CDATA[Invented summary 2 about a bakery.]]></description>
+				<pubDate>Thu, 26 Nov 2026 04:49:11 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/2?traffic_source=rss</link>
+				<title>Sample 3: footbridge welcomes new volunteers</title>
+				<description><![CDATA[Invented summary 3 about a footbridge.]]></description>
+				<pubDate>Thu, 26 Nov 2026 04:28:28 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/3?traffic_source=rss</link>
+				<title>Sample 4: museum wins a design prize</title>
+				<description><![CDATA[Invented summary 4 about a museum.]]></description>
+				<pubDate>Thu, 26 Nov 2026 04:07:44 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/4?traffic_source=rss</link>
+				<title>Sample: North Korea hosts a table tennis final</title>
+				<description><![CDATA[Players arrive for the event.]]></description>
+				<pubDate>Thu, 26 Nov 2026 03:47:01 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/5?traffic_source=rss</link>
+				<title>Sample 6: orchard marks its anniversary</title>
+				<description><![CDATA[Invented summary 6 about a orchard.]]></description>
+				<pubDate>Thu, 26 Nov 2026 03:26:17 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/6?traffic_source=rss</link>
+				<title>Sample 7: lighthouse extends its opening hours</title>
+				<description><![CDATA[Invented summary 7 about a lighthouse.]]></description>
+				<pubDate>Thu, 26 Nov 2026 03:05:34 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/7?traffic_source=rss</link>
+				<title>Sample 8: choir welcomes new volunteers</title>
+				<description><![CDATA[Invented summary 8 about a choir.]]></description>
+				<pubDate>Thu, 26 Nov 2026 02:44:50 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/8?traffic_source=rss</link>
+				<title>Sample 9: botanic garden wins a design prize</title>
+				<description><![CDATA[Invented summary 9 about a botanic garden.]]></description>
+				<pubDate>Thu, 26 Nov 2026 02:24:07 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/9?traffic_source=rss</link>
+				<title>Sample: Ukraine and Russian chess players share a prize</title>
+				<description><![CDATA[The final ended in a draw.]]></description>
+				<pubDate>Thu, 26 Nov 2026 02:03:23 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/10?traffic_source=rss</link>
+				<title>Sample 11: observatory marks its anniversary</title>
+				<description><![CDATA[Invented summary 11 about a observatory.]]></description>
+				<pubDate>Thu, 26 Nov 2026 01:42:40 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/11?traffic_source=rss</link>
+				<title>Sample 12: library extends its opening hours</title>
+				<description><![CDATA[Invented summary 12 about a library.]]></description>
+				<pubDate>Thu, 26 Nov 2026 01:21:56 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/12?traffic_source=rss</link>
+				<title>Sample 13: chess club welcomes new volunteers</title>
+				<description><![CDATA[Invented summary 13 about a chess club.]]></description>
+				<pubDate>Thu, 26 Nov 2026 01:01:13 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/13?traffic_source=rss</link>
+				<title>Sample 14: bakery wins a design prize</title>
+				<description><![CDATA[Invented summary 14 about a bakery.]]></description>
+				<pubDate>Thu, 26 Nov 2026 00:40:30 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/14?traffic_source=rss</link>
+				<title>Sample 15: footbridge reopens after repairs</title>
+				<description><![CDATA[Invented summary 15 about a footbridge.]]></description>
+				<pubDate>Thu, 26 Nov 2026 00:19:46 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/15?traffic_source=rss</link>
+				<title>Sample: Gaza library opens a reading room</title>
+				<description><![CDATA[Readers can borrow two books.]]></description>
+				<pubDate>Wed, 25 Nov 2026 23:59:03 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/16?traffic_source=rss</link>
+				<title>Sample 17: tram line extends its opening hours</title>
+				<description><![CDATA[Invented summary 17 about a tram line.]]></description>
+				<pubDate>Wed, 25 Nov 2026 23:38:19 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/17?traffic_source=rss</link>
+				<title>Sample 18: orchard welcomes new volunteers</title>
+				<description><![CDATA[Invented summary 18 about a orchard.]]></description>
+				<pubDate>Wed, 25 Nov 2026 23:17:36 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/18?traffic_source=rss</link>
+				<title>Sample 19: lighthouse wins a design prize</title>
+				<description><![CDATA[Invented summary 19 about a lighthouse.]]></description>
+				<pubDate>Wed, 25 Nov 2026 22:56:52 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/19?traffic_source=rss</link>
+				<title>Sample 20: choir reopens after repairs</title>
+				<description><![CDATA[Invented summary 20 about a choir.]]></description>
+				<pubDate>Wed, 25 Nov 2026 22:36:09 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/20?traffic_source=rss</link>
+				<title>Sample 21: botanic garden marks its anniversary</title>
+				<description><![CDATA[Invented summary 21 about a botanic garden.]]></description>
+				<pubDate>Wed, 25 Nov 2026 22:15:25 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/21?traffic_source=rss</link>
+				<title>Sample 22: ferry extends its opening hours</title>
+				<description><![CDATA[Invented summary 22 about a ferry.]]></description>
+				<pubDate>Wed, 25 Nov 2026 21:54:42 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/22?traffic_source=rss</link>
+				<title>Sample 23: observatory welcomes new volunteers</title>
+				<description><![CDATA[Invented summary 23 about a observatory.]]></description>
+				<pubDate>Wed, 25 Nov 2026 21:33:58 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/23?traffic_source=rss</link>
+				<title>Sample 24: library wins a design prize</title>
+				<description><![CDATA[Invented summary 24 about a library.]]></description>
+				<pubDate>Wed, 25 Nov 2026 21:13:15 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+			<item>
+				<link>https://example.com/all/24?traffic_source=rss</link>
+				<title>Sample 25: chess club reopens after repairs</title>
+				<description><![CDATA[Invented summary 25 about a chess club.]]></description>
+				<pubDate>Wed, 25 Nov 2026 20:52:32 +0000</pubDate>
+				<category>Sample</category>
+			</item>
+	</channel>
+</rss>
