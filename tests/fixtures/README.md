@@ -1,16 +1,15 @@
 # Test fixtures
 
-`bbc_world.xml`, `hindu_international.xml` and `hindu_national.xml` are real feed
-responses captured on 2026-11-10; `aljazeera_all.xml` is a real response captured
-on 2026-11-26. They are frozen: tests assert exact counts derived from them, including
+Every story in these files is **invented**, except in `eu_commission.xml`. They copy the
+real feeds' formats (CDATA, escaping, date styles, tracking parameters), not their news.
 
-- items per feed: 33 (bbc_world), 60 (hindu_international), 60 (hindu_national),
-  25 (aljazeera_all)
-- NVIDIA keyword matches: 12 total (4 bbc_world, 8 hindu_international)
-- the newest-item timestamps used by the ordering test
-- the first Al Jazeera item's title, summary and link
+`bbc_world.xml`, `hindu_international.xml`, `hindu_national.xml`, `aljazeera_all.xml`,
+`encoding_override.xml` and `truncated_bbc.xml` are written by `tests/make_fixtures.py`.
+Tests assert counts and dates set there: change both together.
 
-**If you recapture these fixtures, update those counts in `tests/test_feeds.py`**
-(search for `33`, `60`, `25`, `12`, `aljazeera`). The other files (`empty_valid_feed.xml`,
-`encoding_override.xml`, `html_error_page.html`, `truncated_bbc.xml`) are
-hand-made for specific failure cases.
+`empty_valid_feed.xml` and `html_error_page.html` are hand-made.
+
+`eu_commission.xml` is a real response captured on 2026-12-11: © European Union,
+reused under [CC BY 4.0](https://commission.europa.eu/legal-notice_en), unchanged.
+
+Don't save real responses from other publishers here: this repo is public.

@@ -135,7 +135,7 @@ def _call_get_feeds(client, arguments: dict):
 
 
 def test_limit_above_ten_is_rejected(client, mock_http):
-    resp = _call_get_feeds(client, {"feed": ["bbc_world"], "limit": 11})
+    resp = _call_get_feeds(client, {"feed": ["hindu_national"], "limit": 11})
 
     body = resp.json()
     # FastMCP reports argument validation failures as a tool error result.
@@ -144,7 +144,7 @@ def test_limit_above_ten_is_rejected(client, mock_http):
 
 
 def test_limit_ten_is_accepted(client, mock_http):
-    resp = _call_get_feeds(client, {"feed": ["bbc_world"], "limit": 10})
+    resp = _call_get_feeds(client, {"feed": ["hindu_national"], "limit": 10})
 
     result = resp.json()["result"]
     assert result["isError"] is False
@@ -153,15 +153,15 @@ def test_limit_ten_is_accepted(client, mock_http):
 
 def test_every_feed_is_described_to_the_agent(client):
     server = sys.modules["server"]
-    from feeds import FEEDS
+    from feeds import ACTIVE_FEEDS
 
-    for name, feed in FEEDS.items():
+    for name, feed in ACTIVE_FEEDS.items():
         assert feed.about in server.GET_FEEDS_DESCRIPTION
         assert feed.about in server.FEED_PARAM_DESCRIPTION
 
 
 def test_feed_examples_use_real_feed_names(client):
-    from feeds import FEEDS
+    from feeds import ACTIVE_FEEDS
 
     payload = {"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}}
     resp = client.post("/mcp", json=payload, headers={**MCP_HEADERS, "x-api-key": API_KEY})
@@ -171,5 +171,16 @@ def test_feed_examples_use_real_feed_names(client):
     assert examples
     for example in examples:
         assert isinstance(example, list) and example
-        assert set(example) <= set(FEEDS)
-        assert len(example) <= len(FEEDS)
+        assert set(example) <= set(ACTIVE_FEEDS)
+        assert len(example) <= len(ACTIVE_FEEDS)
+
+
+def test_paused_feeds_are_neither_offered_nor_fetched(client, mock_http):
+    server = sys.modules["server"]
+    for name in ("bbc_world", "aljazeera_all"):
+        assert name not in server.GET_FEEDS_DESCRIPTION + server.FEED_PARAM_DESCRIPTION
+
+        body = _call_get_feeds(client, {"feed": [name]}).json()
+
+        assert body.get("error") or body["result"]["isError"] is True
+    mock_http.calls.assert_not_called()

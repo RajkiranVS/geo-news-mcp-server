@@ -71,6 +71,10 @@ EQUIVALENT_WORDS: list[set[str]] = [
     {"qatar", "qatari", "qataris"},
     {"afghanistan", "afghan", "afghans"},
     {"turkey", "turkish", "turkiye", "türkiye"},
+    {"germany", "german", "germans"},
+    {"france", "french"},
+    {"italy", "italian", "italians"},
+    {"spain", "spanish"},
 ]
 _EQUIVALENTS: dict[str, frozenset[str]] = {w: frozenset(group) for group in EQUIVALENT_WORDS for w in group}
 
@@ -94,19 +98,30 @@ KEYWORD_ALIASES: dict[str, list[set[str]]] = {
 class Feed:
     url: str
     about: str
+    # Kept in the code but not offered to agents. Unpause only with the publisher's permission.
+    paused: bool = False
 
 FEEDS: dict[str, Feed] = {
     "bbc_world": Feed(url="https://feeds.bbci.co.uk/news/world/rss.xml",
-                      about="World news from a UK-based outlet."),
+                      about="World news from a UK-based outlet.",
+                      paused=True),  # bbc.co.uk/robots.txt: no agentic AI or grounding, no business use
     "hindu_international": Feed(url="https://www.thehindu.com/news/international/feeder/default.rss",
                                about="International news from an Indian outlet, often with an Indian perspective."),
     "hindu_national": Feed(url="https://www.thehindu.com/news/national/feeder/default.rss",
                               about="Indian domestic news: national politics, states, courts and the economy."),
     "aljazeera_all": Feed(url="https://www.aljazeera.com/xml/rss/all.xml",
                                 about="World news from a Qatar-based outlet, with in-depth "
-                                "coverage of the Middle East, Africa and the Global South."),
+                                "coverage of the Middle East, Africa and the Global South.",
+                                paused=True),  # aljazeera.com/robots.txt: personal use only, no AI or data mining
+    # Reusable with credit (CC BY 4.0): https://commission.europa.eu/legal-notice_en
+    "eu_commission": Feed(url="https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100",
+                          about="Official press releases from the European Commission, the EU's executive: "
+                          "EU policy, trade, sanctions and foreign affairs. A government source, not "
+                          "independent reporting, so attribute its claims to the Commission."),
 }
+ACTIVE_FEEDS: dict[str, Feed] = {name: feed for name, feed in FEEDS.items() if not feed.paused}
 FeedName = Literal[tuple(FEEDS)] # type: ignore[valid-type]
+ActiveFeedName = Literal[tuple(ACTIVE_FEEDS)] # type: ignore[valid-type]
 
 
 class FeedItem(BaseModel):
@@ -241,7 +256,7 @@ def _strip_query(url: str) -> str:
     '''
     Remove the whole query string (e.g. tracking parameters) from a URL.
 
-    Safe for the current sources (BBC, The Hindu, Al Jazeera): their article URLs are
+    Safe for the current sources (BBC, The Hindu, Al Jazeera, European Commission): their article URLs are
     path-based and the query string only carries tracking parameters.
     If you add a feed whose article identity lives in the query (e.g. "?id=123"),
     this would break its links: change it to drop only known tracking

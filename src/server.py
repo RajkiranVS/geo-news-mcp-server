@@ -8,7 +8,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from feeds import FEEDS, FeedName, FeedResult, fetch_feeds
+from feeds import ACTIVE_FEEDS, ActiveFeedName, FeedResult, fetch_feeds
 
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -62,7 +62,7 @@ mcp = FastMCP(
     instructions="A tool to fetch the latest geopolitical news headlines from listed sources.",
 )
 
-_FEED_LIST = "\n".join(f"- {name}: {feed.about}" for name, feed in FEEDS.items())
+_FEED_LIST = "\n".join(f"- {name}: {feed.about}" for name, feed in ACTIVE_FEEDS.items())
 
 
 GET_FEEDS_DESCRIPTION = f"""\
@@ -96,24 +96,24 @@ items from the feeds that worked are still returned. Reasons: "timeout", \
 
 "incomplete_feed" is the one failure that still returns items: the source's feed broke \
 partway through, so that source's items are included but some of its results may be \
-missing. Present them as possibly incomplete (e.g. "BBC results may be incomplete").
+missing. Present them as possibly incomplete (e.g. "The Hindu's results may be incomplete").
 
 An empty items list with no failed_feeds means there is no matching news right now. \
 It is not an error; say so rather than retrying or reporting a failure.
 """
 FEED_PARAM_DESCRIPTION = "One or more feeds to fetch. " + " ".join(
-    f"{name}: {feed.about}" for name, feed in FEEDS.items()
+    f"{name}: {feed.about}" for name, feed in ACTIVE_FEEDS.items()
 )
 
 
 @mcp.tool(description=GET_FEEDS_DESCRIPTION)
 def get_feeds(
     feed: Annotated[
-        list[FeedName], # type: ignore[valid-type]
+        list[ActiveFeedName], # type: ignore[valid-type]
         Field(
             min_length=1,
-            max_length=len(FEEDS),
-            # Kept off aljazeera_all on purpose, so the example can't nudge feed choice.
+            max_length=len(ACTIVE_FEEDS),
+            # Two feeds from one outlet on purpose, so the example can't nudge feed choice.
             examples=[["hindu_national", "hindu_international"]],
             description=FEED_PARAM_DESCRIPTION,
         ),
