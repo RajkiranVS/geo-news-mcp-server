@@ -1,9 +1,9 @@
 '''
 Offline tests for feeds.fetch_feeds.
 
-Real-feed behaviour uses the saved responses in tests/fixtures/ (captured
-2026-11-10). Cases the real feeds don't currently show (HTML in summaries,
-undated items) use small inline RSS documents.
+Feed behaviour uses tests/fixtures/: invented stories in the real feeds' formats (see
+make_fixtures.py), and one real European Commission response. Cases those don't show
+(HTML in summaries, undated items) use small inline RSS documents.
 '''
 from datetime import datetime, timezone
 from typing import get_args
@@ -28,7 +28,7 @@ def rss(*items: str) -> str:
 
 
 def test_fixtures_parse_into_items(mock_http):
-    '''Sanity check that each saved real response is read in full.'''
+    '''Sanity check that each saved feed is read in full.'''
     result = fetch_feeds(ALL_FEEDS, limit=1000)
 
     assert result.failed_feeds == []
@@ -40,9 +40,6 @@ def test_fixtures_parse_into_items(mock_http):
 
 
 # --- Al Jazeera -------------------------------------------------------------
-
-AJ_FIRST_LINK = "https://example.com/all/0"
-
 
 def test_aljazeera_item_is_parsed_and_cleaned(mock_http):
     '''
@@ -57,11 +54,9 @@ def test_aljazeera_item_is_parsed_and_cleaned(mock_http):
     assert len(result.items) == 25
     first = result.items[0]
     assert first.source == "aljazeera_all"
-    assert first.link == AJ_FIRST_LINK
+    assert first.link == "https://example.com/all/0"
     assert first.title == "Sample town’s council approves a new footbridge"
-    assert first.summary == (
-        "The council's vote ends the ferry's long run as the only crossing."
-    )
+    assert first.summary == "The council's vote ends the ferry's long run as the only crossing."
     assert first.published_utc == datetime(2026, 11, 26, 5, 9, 55, tzinfo=timezone.utc)
     assert all("&#" not in i.title + i.summary for i in result.items)
 
@@ -168,7 +163,7 @@ def test_keyword_with_no_matches_returns_empty_without_errors(mock_http):
 def test_items_sorted_newest_first_across_feeds_and_timezones(mock_http):
     '''
     BBC dates are GMT, The Hindu's are +0530, Al Jazeera's +0000. Sorting must
-    compare them in UTC. Al Jazeera's fixture was captured later, so its newest
+    compare them in UTC. Al Jazeera's fixture is dated later, so its newest
     item is the newest overall. Among the other feeds, The Hindu's 12:36:10 +0530
     (07:06:10 UTC) beats BBC's newest at 03:58:13 GMT.
     '''
@@ -183,7 +178,7 @@ def test_items_sorted_newest_first_across_feeds_and_timezones(mock_http):
 
     newest = next(i for i in result.items if i.source != "aljazeera_all")
     assert newest.source == "hindu_international"
-    assert newest.title.startswith("Sample: newest international story")
+    assert newest.title == "Sample: newest international story"
     assert newest.published_utc == datetime(2026, 11, 10, 7, 6, 10, tzinfo=timezone.utc)
 
     oldest = result.items[-1]
@@ -363,7 +358,7 @@ def test_unexpected_exception_is_unknown_error_and_does_not_leak_details(mock_ht
 # --- malformed XML ----------------------------------------------------------
 
 def test_malformed_xml_is_reported_and_other_feeds_still_return(mock_http):
-    '''The real BBC response cut off inside the channel header, before any <item>.'''
+    '''A BBC-style feed cut off inside the channel header, before any <item>.'''
     truncated = load_fixture("bbc_world")[:400]
     mock_http.get(FEEDS["bbc_world"].url).mock(return_value=rss_response(truncated))
 
@@ -408,7 +403,7 @@ def test_garbage_body_is_malformed(mock_http):
 # --- incomplete feed --------------------------------------------------------
 
 def test_truncated_feed_keeps_items_and_reports_incomplete(mock_http):
-    '''The real BBC response cut off halfway: the 16 items before the break are kept, and flagged.'''
+    '''A BBC-style feed cut off halfway: the 16 items before the break are kept, and flagged.'''
     mock_http.get(FEEDS["bbc_world"].url).mock(return_value=rss_response(load_fixture("truncated_bbc")))
 
     result = fetch_feeds(["bbc_world", "hindu_national"], limit=1000)
@@ -448,7 +443,7 @@ def test_valid_feed_with_no_items_is_no_news_not_an_error(mock_http):
 
 def test_harmless_encoding_warning_is_not_flagged(mock_http):
     '''
-    The real BBC feed declaring encoding="us-ascii" while containing UTF-8 characters:
+    A BBC-style feed declaring encoding="us-ascii" while containing UTF-8 characters:
     feedparser sets bozo with CharacterEncodingOverride but parses everything.
     That must not be reported as incomplete or malformed.
     '''

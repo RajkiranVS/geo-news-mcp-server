@@ -24,7 +24,7 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI agents the latest
 
 BBC and Al Jazeera are paused because their robots.txt files rule out this kind of use. To turn one back on after getting permission, remove `paused=True` from it.
 
-Feeds are defined in `FEEDS` in [src/feeds.py](src/feeds.py). To add a source, check its terms and robots.txt first, then add it there and save a real response as `tests/fixtures/<name>.xml`. Also see the note on `_strip_query`: it removes the whole query string, which breaks links for any feed whose article IDs live in the query.
+Feeds are defined in `FEEDS` in [src/feeds.py](src/feeds.py). To add a source, check its terms and robots.txt first, then add it there, and add a sample `tests/fixtures/<name>.xml` with invented stories (see [tests/fixtures/README.md](tests/fixtures/README.md)). Also see the note on `_strip_query`: it removes the whole query string, which breaks links for any feed whose article IDs live in the query.
 
 ## Tool: `get_feeds`
 
@@ -142,7 +142,7 @@ pip install pytest respx
 pytest
 ```
 
-The suite runs entirely offline. Every HTTP call goes through a [respx](https://lundberg.github.io/respx/) mock that serves saved feed responses from `tests/fixtures/`, and unmocked requests fail. It covers every failure reason in the table above (timeouts, `http_<status>` errors, connection errors, malformed XML, HTML error pages served with a 200, and unexpected exceptions, whose details must not leak to the agent), partial recovery from truncated XML, harmless encoding-override warnings, keyword filtering, ordering, summary truncation, and API-key auth. If you recapture the fixtures, update the expected counts as described in [tests/fixtures/README.md](tests/fixtures/README.md).
+The suite runs entirely offline. Every HTTP call goes through a [respx](https://lundberg.github.io/respx/) mock that serves sample feeds from `tests/fixtures/`, and unmocked requests fail. It covers every failure reason in the table above (timeouts, `http_<status>` errors, connection errors, malformed XML, HTML error pages served with a 200, and unexpected exceptions, whose details must not leak to the agent), partial recovery from truncated XML, harmless encoding-override warnings, keyword filtering, ordering, summary truncation, and API-key auth. The samples use invented stories; see [tests/fixtures/README.md](tests/fixtures/README.md).
 
 ## Deploying to AWS
 
