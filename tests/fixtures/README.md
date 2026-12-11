@@ -2,10 +2,10 @@
 
 `bbc_world.xml`, `hindu_international.xml` and `hindu_national.xml` are real feed
 responses captured on 2026-11-10; `aljazeera_all.xml` is a real response captured
-on 2026-11-26. They are frozen: tests assert exact counts derived from them, including
+on 2026-11-26, and `eu_commission.xml` on 2026-12-11. They are frozen: tests assert exact counts derived from them, including
 
 - items per feed: 33 (bbc_world), 60 (hindu_international), 60 (hindu_national),
-  25 (aljazeera_all)
+  25 (aljazeera_all), 100 (eu_commission)
 - NVIDIA keyword matches: 12 total (4 bbc_world, 8 hindu_international)
 - the newest-item timestamps used by the ordering test
 - the first Al Jazeera item's title, summary and link

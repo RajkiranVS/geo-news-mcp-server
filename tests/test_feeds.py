@@ -92,6 +92,18 @@ def test_aljazeera_failure_does_not_block_other_feeds(mock_http):
     assert {i.source for i in result.items} == {"bbc_world"}
 
 
+def test_commission_items_are_parsed(mock_http):
+    result = fetch_feeds(["eu_commission"], limit=1000)
+
+    assert result.failed_feeds == []
+    assert len(result.items) == 100
+    first = result.items[0]
+    assert first.title == "Daily News 11 / 12 / 2026"
+    assert first.link == "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2814"
+    assert first.published_utc == datetime(2026, 12, 11, 10, 38, 53, tzinfo=timezone.utc)
+    assert len(fetch_feeds(["eu_commission"], keyword="EU", limit=1000).items) == 33
+
+
 # --- keyword filter ---------------------------------------------------------
 
 def test_keyword_filter_is_case_insensitive_and_spans_feeds(mock_http):
@@ -105,6 +117,25 @@ def test_keyword_filter_is_case_insensitive_and_spans_feeds(mock_http):
     assert sources.count("hindu_international") == 8
     for item in result.items:
         assert "nvidia" in item.title.lower() or "nvidia" in item.summary.lower()
+
+
+@pytest.mark.parametrize(
+    ("keyword", "title"),
+    [
+        ("Germany", "German chancellor meets coalition partners"),
+        ("France", "French parliament votes on the budget"),
+        ("Italy", "Italian bonds rally"),
+        ("Spain", "Spanish exports rise"),
+    ],
+)
+def test_eu_country_names_match_their_adjectives(mock_http, keyword, title):
+    items = "".join(
+        f"<item><title>{t}</title><link>https://example.com/{n}</link></item>"
+        for n, t in enumerate([title, "Unrelated headline"])
+    )
+    mock_http.get(FEEDS["bbc_world"].url).mock(return_value=rss_response(rss(items)))
+
+    assert [i.title for i in fetch_feeds(["bbc_world"], keyword=keyword).items] == [title]
 
 
 def test_keyword_matches_summary_only(mock_http):

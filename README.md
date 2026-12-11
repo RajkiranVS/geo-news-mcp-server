@@ -14,13 +14,17 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI agents the latest
 
 ## Available feeds
 
-| Name                  | Source                                  |
-| --------------------- | --------------------------------------- |
-| `bbc_world`           | BBC News: World                         |
-| `hindu_international` | The Hindu: International                |
-| `hindu_national`      | The Hindu: National (India)             |
+| Name                  | Source                                  | Status |
+| --------------------- | --------------------------------------- | ------ |
+| `hindu_international` | The Hindu: International                | Active |
+| `hindu_national`      | The Hindu: National (India)             | Active |
+| `eu_commission`       | European Commission press releases ([CC BY 4.0](https://commission.europa.eu/legal-notice_en)) | Active |
+| `bbc_world`           | BBC News: World                         | Paused |
+| `aljazeera_all`       | Al Jazeera                              | Paused |
 
-Feeds are defined in `FeedURLs` in [src/feeds.py](src/feeds.py). To add a source, add it to both the `FeedName` literal and `FeedURLs`. Also see the note on `_strip_query`: it removes the whole query string, which breaks links for any feed whose article IDs live in the query.
+BBC and Al Jazeera are paused because their robots.txt files rule out this kind of use. To turn one back on after getting permission, remove `paused=True` from it.
+
+Feeds are defined in `FEEDS` in [src/feeds.py](src/feeds.py). To add a source, check its terms and robots.txt first, then add it there and save a real response as `tests/fixtures/<name>.xml`. Also see the note on `_strip_query`: it removes the whole query string, which breaks links for any feed whose article IDs live in the query.
 
 ## Tool: `get_feeds`
 
@@ -126,7 +130,7 @@ curl -s http://localhost:8080/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "x-api-key: dev-secret" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_feeds","arguments":{"feed":["bbc_world"],"keyword":"ukraine","limit":5}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_feeds","arguments":{"feed":["hindu_international"],"keyword":"ukraine","limit":5}}}'
 ```
 
 ## Running tests
