@@ -19,8 +19,11 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI agents the latest
 | `hindu_international` | The Hindu: International                | Active |
 | `hindu_national`      | The Hindu: National (India)             | Active |
 | `eu_commission`       | European Commission press releases ([CC BY 4.0](https://commission.europa.eu/legal-notice_en)) | Active |
+| `uk_gov_middle_east`  | UK government news and statements on the Middle East and North Africa, from GOV.UK ([Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)) | Active |
 | `bbc_world`           | BBC News: World                         | Paused |
 | `aljazeera_all`       | Al Jazeera                              | Paused |
+
+`uk_gov_middle_east` contains public sector information licensed under the Open Government Licence v3.0.
 
 BBC and Al Jazeera are paused because their robots.txt files rule out this kind of use. To turn one back on after getting permission, remove `paused=True` from it.
 

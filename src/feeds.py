@@ -118,6 +118,14 @@ FEEDS: dict[str, Feed] = {
                           about="Official press releases from the European Commission, the EU's executive: "
                           "EU policy, trade, sanctions and foreign affairs. A government source, not "
                           "independent reporting, so attribute its claims to the Commission."),
+    # Reusable with credit (Open Government Licence v3.0): https://www.gov.uk/help/reuse-govuk-content
+    # GOV.UK allows scraping that follows its robots.txt, which allows this search feed.
+    "uk_gov_middle_east": Feed(url="https://www.gov.uk/search/news-and-communications.atom?"
+                               "world_locations%5B%5D=iran&world_locations%5B%5D=israel&world_locations%5B%5D=the-occupied-palestinian-territories&world_locations%5B%5D=saudi-arabia&world_locations%5B%5D=united-arab-emirates&world_locations%5B%5D=qatar&world_locations%5B%5D=bahrain&world_locations%5B%5D=kuwait&world_locations%5B%5D=oman&world_locations%5B%5D=yemen&world_locations%5B%5D=iraq&world_locations%5B%5D=syria&world_locations%5B%5D=lebanon&world_locations%5B%5D=jordan&world_locations%5B%5D=egypt",
+                               about="Official UK government statements and news on the Middle East and "
+                               "North Africa: Iran, Israel, the Palestinian territories, the Gulf states, Iraq, "
+                               "Syria, Lebanon, Yemen, Jordan and Egypt. A government source, not independent "
+                               "reporting, so attribute its claims to the UK government."),
 }
 ACTIVE_FEEDS: dict[str, Feed] = {name: feed for name, feed in FEEDS.items() if not feed.paused}
 FeedName = Literal[tuple(FEEDS)] # type: ignore[valid-type]
@@ -256,7 +264,7 @@ def _strip_query(url: str) -> str:
     '''
     Remove the whole query string (e.g. tracking parameters) from a URL.
 
-    Safe for the current sources (BBC, The Hindu, Al Jazeera, European Commission): their article URLs are
+    Safe for the current sources (BBC, The Hindu, Al Jazeera, European Commission, GOV.UK): their article URLs are
     path-based and the query string only carries tracking parameters.
     If you add a feed whose article identity lives in the query (e.g. "?id=123"),
     this would break its links: change it to drop only known tracking
@@ -303,7 +311,8 @@ def _fetch_one(client: httpx.Client, feed_name: FeedName, url: str) -> tuple[lis
 
     items: list[FeedItem] = []
     for entry in parsed_feed.entries:
-        published_dt = entry.get("published_parsed")
+        # Atom feeds such as GOV.UK's give only <updated>, which is also when an item was last changed.
+        published_dt = entry.get("published_parsed") or dict.get(entry, "updated_parsed")
         link = _strip_query(entry.get("link", ""))
         if not link:
             continue

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://example.com/search/news-and-communications</id>
+  <link rel="self" type="application/atom+xml" href="https://example.com/search/news-and-communications.atom"/>
+  <title>Invented sample data for tests. Not real news.</title>
+  <updated>2026-12-11T22:00:22+00:00</updated>
+  <entry>
+    <id>https://example.com/government/news/sample-ferry</id>
+    <updated>2026-12-11T22:00:22+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://example.com/government/news/sample-ferry"/>
+    <title>Sample: UK funds a new Red Sea ferry safety course</title>
+    <summary type="html">The course trains crews from Jordan &amp;amp; Egypt.</summary>
+  </entry>
+  <entry>
+    <id>https://example.com/government/speeches/sample-library</id>
+    <updated>2026-12-10T09:15:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://example.com/government/speeches/sample-library"/>
+    <title>Sample: Minister opens a library partnership with Iraq</title>
+    <summary type="html">Two universities will share digital archives.</summary>
+  </entry>
+  <entry>
+    <id>https://example.com/government/news/sample-orchestra</id>
+    <updated>2026-12-08T14:30:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://example.com/government/news/sample-orchestra"/>
+    <title>Sample: UK and Oman youth orchestras tour together</title>
+    <summary type="html">The tour visits Muscat and Manchester.</summary>
+  </entry>
+</feed>
