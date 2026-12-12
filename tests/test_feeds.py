@@ -87,6 +87,21 @@ def test_aljazeera_failure_does_not_block_other_feeds(mock_http):
     assert {i.source for i in result.items} == {"bbc_world"}
 
 
+def test_uk_gov_atom_items_use_their_updated_date(mock_http):
+    result = fetch_feeds(["uk_gov_middle_east"], limit=1000)
+
+    assert result.failed_feeds == []
+    assert [i.title for i in result.items][:1] == ["Sample: UK funds a new Red Sea ferry safety course"]
+    assert len(result.items) == 3
+    first = result.items[0]
+    assert first.link == "https://example.com/government/news/sample-ferry"
+    assert first.published_utc == datetime(2026, 12, 11, 22, 0, 22, tzinfo=timezone.utc)
+    assert first.summary == "The course trains crews from Jordan & Egypt."
+    assert [i.title for i in fetch_feeds(["uk_gov_middle_east"], keyword="Iraq").items] == [
+        "Sample: Minister opens a library partnership with Iraq"
+    ]
+
+
 def test_commission_items_are_parsed(mock_http):
     result = fetch_feeds(["eu_commission"], limit=1000)
 
